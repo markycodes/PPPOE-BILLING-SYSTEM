@@ -1,0 +1,2 @@
+$key = Join-Path $env:LOCALAPPDATA 'PhotoboothKiosk\activation-private.json'
+dart run tool/activation_code.dart issue-trial $key DEVICE_ID 14

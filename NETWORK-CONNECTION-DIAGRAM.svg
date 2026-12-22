@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">PPPoE billing system network connection diagram</title>
+  <desc id="description">Internet provider connects through an ISP modem or ONT to a MikroTik router. The router connects through an access switch to Ethernet customers and through an optional OLT, fiber splitter, and ONTs to fiber customers. A NetBill server uses a separate trusted management network to reach the MikroTik.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#2463eb"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#14835f"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#7651bf"/>
+    </marker>
+    <style>
+      .bg{fill:#f5f7fb}.card{fill:#fff;stroke:#dfe5ee;stroke-width:2}.heading{font:700 25px "Segoe UI",Arial,sans-serif;fill:#182230}.sub{font:15px "Segoe UI",Arial,sans-serif;fill:#657386}.node{fill:#fff;stroke:#cbd5e1;stroke-width:2}.node-blue{fill:#eef4ff;stroke:#2463eb;stroke-width:2}.node-green{fill:#ecf8f2;stroke:#14835f;stroke-width:2}.node-purple{fill:#f4efff;stroke:#7651bf;stroke-width:2}.node-orange{fill:#fff5e9;stroke:#d18224;stroke-width:2}.label{font:700 16px "Segoe UI",Arial,sans-serif;fill:#182230}.detail{font:13px "Segoe UI",Arial,sans-serif;fill:#667486}.small{font:12px "Segoe UI",Arial,sans-serif;fill:#667486}.line-blue{fill:none;stroke:#2463eb;stroke-width:4;marker-end:url(#arrow-blue)}.line-green{fill:none;stroke:#14835f;stroke-width:4;marker-end:url(#arrow-green)}.line-green-bidi{fill:none;stroke:#14835f;stroke-width:4;marker-start:url(#arrow-green);marker-end:url(#arrow-green)}.line-purple{fill:none;stroke:#7651bf;stroke-width:4;stroke-dasharray:9 7;marker-end:url(#arrow-purple)}.line-orange{fill:none;stroke:#d18224;stroke-width:4}.divider{stroke:#e5eaf1;stroke-width:2}.pill{fill:#eaf0ff}.pill-text{font:700 12px "Segoe UI",Arial,sans-serif;fill:#285cce}
+    </style>
+  </defs>
+  <rect class="bg" width="1440" height="900"/>
+  <text x="72" y="66" class="heading">PPPoE Billing System — Connection Sketch</text>
+  <text x="72" y="96" class="sub">Internet enters at the MikroTik. Customer PPPoE sessions share that connection; NetBill manages billing over a trusted network.</text>
+
+  <rect x="52" y="126" width="1336" height="384" rx="18" class="card"/>
+  <text x="82" y="165" class="label">INTERNET DELIVERY</text>
+  <rect x="1115" y="143" width="235" height="30" rx="15" class="pill"/>
+  <text x="1232" y="163" text-anchor="middle" class="pill-text">BLUE = INTERNET / CUSTOMER DATA</text>
+
+  <rect x="82" y="230" width="170" height="112" rx="14" class="node"/>
+  <text x="167" y="271" text-anchor="middle" class="label">Internet provider</text>
+  <text x="167" y="298" text-anchor="middle" class="detail">Upstream service</text>
+  <text x="167" y="319" text-anchor="middle" class="small">ISP supplies WAN settings</text>
+
+  <path d="M252 286 H312" class="line-blue"/>
+  <text x="282" y="267" text-anchor="middle" class="small">WAN</text>
+
+  <rect x="322" y="218" width="190" height="136" rx="14" class="node"/>
+  <text x="417" y="257" text-anchor="middle" class="label">ISP modem / ONT</text>
+  <text x="417" y="284" text-anchor="middle" class="detail">Ethernet handoff</text>
+  <text x="417" y="306" text-anchor="middle" class="small">DHCP, static IP, or</text>
+  <text x="417" y="324" text-anchor="middle" class="small">upstream PPPoE</text>
+
+  <path d="M512 286 H574" class="line-blue"/>
+  <text x="543" y="267" text-anchor="middle" class="small">ether1</text>
+
+  <rect x="584" y="205" width="245" height="160" rx="16" class="node-blue"/>
+  <text x="706" y="247" text-anchor="middle" class="label">MikroTik RouterOS 7</text>
+  <text x="706" y="275" text-anchor="middle" class="detail">WAN routing + NAT</text>
+  <text x="706" y="298" text-anchor="middle" class="detail">PPPoE server + speed plans</text>
+  <text x="706" y="326" text-anchor="middle" class="small">Customer PPP credentials live here</text>
+
+  <path d="M829 286 H889" class="line-blue"/>
+  <text x="859" y="267" text-anchor="middle" class="small">client LAN</text>
+
+  <rect x="899" y="218" width="190" height="136" rx="14" class="node"/>
+  <text x="994" y="257" text-anchor="middle" class="label">Access switch</text>
+  <text x="994" y="284" text-anchor="middle" class="detail">Customer-side ports</text>
+  <text x="994" y="307" text-anchor="middle" class="small">WAN stays separate</text>
+  <text x="994" y="325" text-anchor="middle" class="small">from client LAN</text>
+
+  <path d="M1089 251 H1148" class="line-blue"/>
+  <path d="M1089 322 H1148" class="line-blue"/>
+
+  <rect x="1158" y="198" width="198" height="108" rx="14" class="node-green"/>
+  <text x="1257" y="237" text-anchor="middle" class="label">Ethernet customer</text>
+  <text x="1257" y="262" text-anchor="middle" class="detail">Router / CPE</text>
+  <text x="1257" y="284" text-anchor="middle" class="small">PPPoE login</text>
+
+  <rect x="1158" y="325" width="198" height="108" rx="14" class="node-purple"/>
+  <text x="1257" y="361" text-anchor="middle" class="label">Optional fiber path</text>
+  <text x="1257" y="385" text-anchor="middle" class="detail">OLT → splitter → ONT</text>
+  <text x="1257" y="411" text-anchor="middle" class="small">Customer router uses PPPoE</text>
+
+  <path d="M706 365 V421 H535" class="line-green-bidi"/>
+  <rect x="295" y="382" width="240" height="82" rx="13" class="node-green"/>
+  <text x="415" y="414" text-anchor="middle" class="label">NetBill server / PC</text>
+  <text x="415" y="439" text-anchor="middle" class="detail">Laravel app + MySQL + scheduler</text>
+  <text x="617" y="448" text-anchor="middle" class="small">Trusted LAN → HTTPS RouterOS REST API</text>
+
+  <rect x="52" y="536" width="1336" height="307" rx="18" class="card"/>
+  <text x="82" y="576" class="label">WHAT CONNECTS TO WHAT</text>
+  <line x1="82" y1="596" x2="1356" y2="596" class="divider"/>
+
+  <circle cx="106" cy="638" r="12" fill="#2463eb"/>
+  <text x="132" y="644" class="label">1. Upstream internet</text>
+  <text x="132" y="670" class="detail">ISP ONT/modem Ethernet → MikroTik WAN port. Use the WAN method provided by your ISP.</text>
+
+  <circle cx="106" cy="713" r="12" fill="#14835f"/>
+  <text x="132" y="719" class="label">2. Customer service</text>
+  <text x="132" y="745" class="detail">MikroTik client bridge → switch → customer CPE, or an OLT/splitter/ONT fiber path.</text>
+
+  <circle cx="752" cy="638" r="12" fill="#7651bf"/>
+  <text x="778" y="644" class="label">3. PPPoE account matching</text>
+  <text x="778" y="670" class="detail">Create a PPPoE secret on MikroTik first; enter the same username in NetBill.</text>
+
+  <circle cx="752" cy="713" r="12" fill="#14835f"/>
+  <text x="778" y="719" class="label">4. Billing connection</text>
+  <text x="778" y="745" class="detail">NetBill host reaches RouterOS REST over the trusted management LAN, not public WAN.</text>
+
+  <rect x="82" y="785" width="1274" height="36" rx="8" fill="#fff5e9"/>
+  <text x="101" y="809" class="small">NetBill manages billing and suspend/reconnect; it does not provide upstream internet or program a vendor-specific OLT.</text>
+</svg>

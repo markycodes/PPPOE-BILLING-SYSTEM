@@ -1,0 +1,9 @@
+W|d6I^Ku2
+u251519217_daymarkDB
+u251519217_daymark
+
+cd "$HOME/domains/fttcdaymark.com/laravel-app"
+
+
+/opt/alt/php84/usr/bin/php artisan migrate:status
+/opt/alt/php84/usr/bin/php artisan migrate --force

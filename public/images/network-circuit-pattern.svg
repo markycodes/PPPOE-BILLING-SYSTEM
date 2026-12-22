@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" fill="none">
+  <defs>
+    <filter id="trace-glow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g id="circuit-traces" stroke="#fb4057" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M75 0v54h47v53h46m0 0v48h68m-68-48H91V80H0"/>
+    <path d="M390 0v67h-54v45h-57v37h-64"/>
+    <path d="M610 0v63h-49v41h-68v53h-52"/>
+    <path d="M0 258h59v-52h60v-45h44m0 0v-50h65"/>
+    <path d="M720 258h-75v-43h-57v-54h-46"/>
+    <path d="M40 560v-60h53v-43h62v-52h51"/>
+    <path d="M310 560v-70h51v-42h58v-46h65"/>
+    <path d="M642 560v-57h-57v-43h-64v-46h-51"/>
+    <path d="M0 398h73v-42h50v-51h52"/>
+    <path d="M720 398h-73v-42h-49v-51h-50"/>
+    <path d="M229 0v42h51v48h43v57"/>
+    <path d="M485 560v-70h-43v-48h-56v-57"/>
+    <rect x="286" y="216" width="148" height="128" rx="27" stroke-opacity=".11"/>
+    <rect x="307" y="234" width="106" height="92" rx="19" stroke-opacity=".08"/>
+    <path d="M331 216v-34h-35v-35m63 69v-55m34 55v-37h33v-30"/>
+    <path d="M331 344v36h-37v38m65-74v59m34-59v37h36v36"/>
+    <path d="M286 247h-38v-32h-36m74 63h-57m57 35h-38v31h-36"/>
+    <path d="M434 247h39v-32h35m-74 63h57m-57 35h38v31h36"/>
+  </g>
+  <g fill="#ff5368" fill-opacity=".24">
+    <circle cx="75" cy="54" r="3.5"/><circle cx="168" cy="107" r="4"/>
+    <circle cx="91" cy="80" r="3"/><circle cx="336" cy="67" r="3.5"/>
+    <circle cx="269" cy="112" r="3"/><circle cx="493" cy="104" r="4"/>
+    <circle cx="164" cy="161" r="3.5"/><circle cx="645" cy="215" r="4"/>
+    <circle cx="173" cy="306" r="4"/><circle cx="123" cy="356" r="3.5"/>
+    <circle cx="155" cy="457" r="4"/><circle cx="361" cy="448" r="3.5"/>
+    <circle cx="483" cy="448" r="4"/><circle cx="585" cy="460" r="3.5"/>
+    <circle cx="647" cy="356" r="4"/><circle cx="596" cy="312" r="3.5"/>
+    <circle cx="229" cy="42" r="3.5"/><circle cx="280" cy="90" r="4"/>
+    <circle cx="442" cy="442" r="3.5"/><circle cx="310" cy="490" r="4"/>
+    <circle cx="294" cy="181" r="3.5"/><circle cx="396" cy="179" r="3.5"/>
+    <circle cx="294" cy="384" r="3.5"/><circle cx="405" cy="380" r="3.5"/>
+    <circle cx="248" cy="215" r="4"/><circle cx="497" cy="215" r="4"/>
+    <circle cx="248" cy="313" r="4"/><circle cx="491" cy="313" r="4"/>
+  </g>
+  <g fill="#0d0f15" stroke="#fb4057" stroke-opacity=".24" stroke-width="1">
+    <circle cx="122" cy="107" r="5"/><circle cx="336" cy="112" r="5"/>
+    <circle cx="493" cy="157" r="5"/><circle cx="59" cy="206" r="5"/>
+    <circle cx="561" cy="161" r="5"/><circle cx="93" cy="500" r="5"/>
+    <circle cx="418" cy="402" r="5"/><circle cx="585" cy="503" r="5"/>
+    <circle cx="73" cy="356" r="5"/><circle cx="571" cy="356" r="5"/>
+    <circle cx="280" cy="42" r="5"/><circle cx="442" cy="490" r="5"/>
+  </g>
+  <g class="signal-traces" fill="none" stroke="#ff4059" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#trace-glow)">
+    <path d="M75 0v54h47v53h46m0 0v48h68" stroke-dasharray="1 26" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-54" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M390 0v67h-54v45h-57v37h-64" stroke-dasharray="1 24" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-50" dur="2.5s" begin="-.8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M610 0v63h-49v41h-68v53h-52" stroke-dasharray="1 25" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-52" dur="2.7s" begin="-1.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M0 258h59v-52h60v-45h44m0 0v-50h65" stroke-dasharray="1 26" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-54" dur="2.4s" begin="-.4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M720 258h-75v-43h-57v-54h-46" stroke-dasharray="1 23" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-48" dur="2.8s" begin="-1.9s" repeatCount="indefinite"/>
+    </path>
+    <path d="M40 560v-60h53v-43h62v-52h51" stroke-dasharray="1 26" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-54" dur="2.6s" begin="-1.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M310 560v-70h51v-42h58v-46h65" stroke-dasharray="1 24" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-50" dur="2.3s" begin="-1.7s" repeatCount="indefinite"/>
+    </path>
+    <path d="M642 560v-57h-57v-43h-64v-46h-51" stroke-dasharray="1 25" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-52" dur="2.9s" begin="-.6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M0 398h73v-42h50v-51h50" stroke-dasharray="1 24" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-50" dur="2.5s" begin="-1.1s" repeatCount="indefinite"/>
+    </path>
+    <path d="M720 398h-73v-42h-49v-51h-50" stroke-dasharray="1 26" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-54" dur="2.4s" begin="-1.6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M229 0v42h51v48h43v57" stroke-dasharray="1 23" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-48" dur="2.7s" begin="-.9s" repeatCount="indefinite"/>
+    </path>
+    <path d="M485 560v-70h-43v-48h-56v-57" stroke-dasharray="1 25" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" from="0" to="-52" dur="2.6s" begin="-2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .signal-traces animate { display: none; }
+    }
+  </style>
+</svg>

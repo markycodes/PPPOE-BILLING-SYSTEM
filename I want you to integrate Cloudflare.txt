@@ -1,0 +1,258 @@
+I want you to integrate Cloudflare Turnstile CAPTCHA/security verification into my existing LMS website.
+
+IMPORTANT:
+- DO NOT redesign my website.
+- DO NOT change my existing UI, colors, layouts, fonts, spacing, or branding.
+- DO NOT change the existing login, registration, authentication, database, session, or redirect logic except where necessary to add Turnstile verification.
+- DO NOT remove or break any existing functionality.
+- Preserve the current workflow exactly as it is.
+- First inspect my existing project structure and identify the authentication-related files before making changes.
+- Reuse my existing coding style and architecture.
+
+GOAL:
+Add Cloudflare Turnstile to protect my LMS authentication forms, similar to the Cloudflare "Success!" verification shown in the reference image.
+
+IMPLEMENTATION:
+
+1. FIND THE AUTHENTICATION FORMS
+Inspect the project and identify:
+- Student login
+- Teacher login
+- Admin login
+- Student registration/signup
+- Forgot/reset password forms
+- Any other publicly accessible authentication forms
+
+Do not automatically add Turnstile to every form. Only add it where it makes sense for security.
+
+2. CLOUDFLARE TURNSTILE FRONTEND
+
+Add the official Cloudflare Turnstile script where required:
+
+https://challenges.cloudflare.com/turnstile/v0/api.js
+
+Use the official Turnstile widget:
+
+<div class="cf-turnstile"
+     data-sitekey="YOUR_SITE_KEY"
+     data-theme="light">
+</div>
+
+Use Managed mode if the configuration is controlled through Cloudflare.
+
+IMPORTANT:
+Do NOT create a fake CAPTCHA or manually reproduce the Cloudflare verification UI.
+Use the official Cloudflare Turnstile widget.
+
+3. CONFIGURATION
+
+Do NOT hard-code the Cloudflare secret key directly into random PHP files.
+
+Create/use an appropriate configuration mechanism based on my existing project.
+
+Prefer environment variables such as:
+
+CLOUDFLARE_TURNSTILE_SITE_KEY
+CLOUDFLARE_TURNSTILE_SECRET_KEY
+
+If my project already has a configuration file or .env system, integrate with that instead of creating an unnecessary new configuration system.
+
+The frontend site key may be exposed to the browser.
+
+The secret key MUST remain server-side and MUST NEVER appear in JavaScript, HTML, GitHub, or client-side code.
+
+4. SERVER-SIDE VERIFICATION
+
+This is REQUIRED.
+
+Whenever a protected form is submitted, verify the Turnstile token on the server.
+
+The token will be submitted as:
+
+cf-turnstile-response
+
+Send it to:
+
+https://challenges.cloudflare.com/turnstile/v0/siteverify
+
+using the secret key.
+
+Example request structure:
+
+POST https://challenges.cloudflare.com/turnstile/v0/siteverify
+
+Parameters:
+
+secret
+response
+remoteip (if appropriate)
+
+Only continue with the existing login/registration/password-reset process if:
+
+success === true
+
+If verification fails:
+- Stop the authentication process.
+- Show a clear user-friendly error.
+- Do not reveal sensitive backend information.
+- Allow the user to try again.
+
+5. PRESERVE EXISTING AUTHENTICATION
+
+This is extremely important.
+
+The existing process should remain:
+
+User submits login
+        ↓
+Turnstile verification
+        ↓
+Existing username/password validation
+        ↓
+Existing database validation
+        ↓
+Existing session creation
+        ↓
+Existing redirect
+
+Do NOT rewrite my authentication system.
+
+Do NOT replace my database queries.
+
+Do NOT change password hashing.
+
+Do NOT change sessions.
+
+Do NOT change roles/permissions.
+
+Do NOT change redirects.
+
+Only insert Turnstile verification into the existing flow.
+
+6. ERROR HANDLING
+
+Handle cases such as:
+
+- Missing Turnstile token
+- Invalid Turnstile token
+- Expired token
+- Already-used token
+- Cloudflare verification unavailable
+- Network/API failure
+
+Use the existing notification/error-message system in my LMS if one exists.
+
+Do not expose:
+- Secret keys
+- API responses containing sensitive information
+- Stack traces
+- Database errors
+- Internal server paths
+
+7. SECURITY
+
+Make sure:
+
+- Secret key stays server-side.
+- Site key can be public.
+- Server-side verification is mandatory.
+- Users cannot bypass Turnstile simply by removing the widget from the browser.
+- Existing CSRF protection must remain intact if my project already has it.
+- Existing password security must remain intact.
+- Do not trust the client-side Turnstile result.
+- Validate the Turnstile response on the backend before authentication.
+
+8. USER EXPERIENCE
+
+The Turnstile widget should fit naturally into my existing login/registration UI.
+
+Do not make the widget oversized.
+
+Do not add unnecessary borders or custom CAPTCHA styling.
+
+Use:
+
+data-theme="light"
+
+unless my existing authentication page clearly uses a dark theme.
+
+Place the widget near the Login/Register button without disturbing the existing layout.
+
+9. RESPONSIVE DESIGN
+
+Make sure the Turnstile widget works on:
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+Do not introduce horizontal scrolling.
+
+10. ENVIRONMENT / DEPLOYMENT
+
+Check whether this project is using:
+- XAMPP/local PHP
+- Apache
+- MySQL
+- .env
+- shared hosting
+- cPanel
+- other deployment configuration
+
+Make the implementation compatible with the existing environment.
+
+If environment variables are not currently supported, create a clean configuration approach appropriate for this project.
+
+Also make sure secrets are excluded from Git using .gitignore if applicable.
+
+11. CLOUDFLARE TESTING
+
+If the project is running locally and Cloudflare Turnstile requires a configured hostname, explain what needs to be configured in Cloudflare for localhost/testing.
+
+Do not use production credentials in source code.
+
+12. CODE QUALITY
+
+Before modifying files:
+
+- Inspect the project structure.
+- Find the existing authentication flow.
+- Find existing config/database files.
+- Find existing error/notification handling.
+- Determine whether the project already has reusable components.
+
+Then make the smallest necessary changes.
+
+Do not create duplicate authentication logic.
+
+Do not create unnecessary files.
+
+Do not duplicate the Turnstile script multiple times if a shared layout already exists.
+
+13. AFTER IMPLEMENTATION
+
+After making the changes:
+
+- Review every modified file.
+- Check for PHP syntax errors.
+- Check that existing login functionality still works.
+- Check registration functionality if modified.
+- Check that Turnstile verification happens BEFORE authentication.
+- Check that removing the Turnstile token causes the request to fail.
+- Check that the secret key is never exposed client-side.
+- Check that existing redirects and sessions remain unchanged.
+
+Finally, give me a concise report containing:
+
+1. Files modified
+2. What was changed in each file
+3. Where I should put:
+   CLOUDFLARE_TURNSTILE_SITE_KEY
+   CLOUDFLARE_TURNSTILE_SECRET_KEY
+4. How to configure the Cloudflare Turnstile domain
+5. How to test it locally
+6. How to test it after deployment
+7. Any issues or configuration steps I still need to complete
+
+IMPORTANT:
+Do not stop after giving instructions. Actually inspect my project and implement the integration in the existing codebase.

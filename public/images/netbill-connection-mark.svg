@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">NetBill connected N logo</title>
+  <defs>
+    <linearGradient id="tile" x1="7" y1="4" x2="58" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF4058"/>
+      <stop offset="1" stop-color="#C50D32"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="18" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7F7"/>
+      <stop offset="1" stop-color="#FFD6DB"/>
+    </linearGradient>
+    <filter id="glow" x="5" y="5" width="54" height="54" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="18" fill="#FF263F" fill-opacity=".16"/>
+  <rect x="5" y="5" width="54" height="54" rx="16" fill="url(#tile)"/>
+  <rect x="5.75" y="5.75" width="52.5" height="52.5" rx="15.25" stroke="#FFCFD6" stroke-opacity=".3" stroke-width="1.5"/>
+  <path d="M19 45V19L45 45V19" stroke="url(#letter)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M19 19h5m16 26h5" stroke="#FFB5C0" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="19" cy="19" r="4.2" fill="#FFF7F7" stroke="#FF7183" stroke-width="1.8"/>
+  <circle cx="45" cy="45" r="4.2" fill="#FFF7F7" stroke="#FF7183" stroke-width="1.8"/>
+  <circle cx="45" cy="19" r="2" fill="#FFC4CC"/>
+  <circle cx="19" cy="45" r="2" fill="#FFC4CC"/>
+</svg>
